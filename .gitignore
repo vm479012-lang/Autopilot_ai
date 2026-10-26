@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build
+dist/
+build/
+
+# Environment files and credentials
+.env
+.env.local
+.env.*.local
+*.env
+backend/.env
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Scratch & temporary logs/artifacts
+*.log
+dev.log
+out.js
+out.css
+scaffold*.py
+check_*.py
+scratch_*.py
+run_puppeteer.js
+test_render.js
+
+# OS generated files
+.DS_Store
+Thumbs.db

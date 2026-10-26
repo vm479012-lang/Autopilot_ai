@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { Plus, LayoutDashboard, Database, ArrowRight, Search, UploadCloud } from 'lucide-react';
+import { dashboardsList } from '../data/mockDashboards';
+
+export default function Dashboards({ onSelect, generatedDashboards = [] }) {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const dynamicList = generatedDashboards.map(d => ({
+    id: d.id,
+    title: d.title,
+    dataset: d.dataset,
+    desc: d.description || 'AI Generated Dashboard',
+    records: d.records || '0',
+    cols: d.cols || '0',
+    quality: d.quality ? `${d.quality.completeness}%` : 'N/A',
+    date: 'Just now'
+  }));
+
+  const allDashboards = [...dynamicList, ...dashboardsList];
+
+  const filtered = allDashboards.filter(d => 
+    d.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    d.dataset.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-6 relative">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <h2 className="text-xl font-bold text-foreground">Data Dashboards</h2>
+            <span className="px-2 py-0.5 bg-primary-light text-primary text-[10px] font-bold uppercase rounded-md border border-primary/20">Dashboard Preview</span>
+          </div>
+          <p className="text-sm text-foreground-secondary">Interactive analytics generated from tabular CSV datasets & automated pipelines.</p>
+        </div>
+      </div>
+
+      <div className="bg-surface border rounded-xl p-4 flex gap-3 text-sm text-foreground-secondary items-start">
+        <LayoutDashboard className="text-primary shrink-0 mt-0.5" size={16} />
+        <div>
+          <span className="font-bold text-foreground">Dashboard Agent Active:</span> Run a new task in the <b>New Task</b> tab to generate dynamic, data-driven dashboards from your own datasets.
+        </div>
+      </div>
+
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+        <input 
+          type="text" 
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search dashboards by name or dataset..." 
+          className="w-full pl-9 pr-4 py-2.5 bg-card border rounded-lg text-sm transition-all focus:border-primary outline-none focus:ring-1 focus:ring-primary shadow-sm"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="p-8 text-center text-muted-foreground bg-card border rounded-xl shadow-sm">
+          No dashboards found.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filtered.map((dash) => (
+            <div key={dash.id} className="bg-card border rounded-xl p-5 shadow-card flex flex-col h-full hover:border-primary/40 transition-colors">
+              <div className="flex gap-3 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
+                  <LayoutDashboard size={20} />
+                </div>
+                <div>
+                  <h3 className="text-[15px] font-bold text-foreground leading-tight">{dash.title}</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1 font-mono bg-surface w-fit px-1.5 py-0.5 rounded border">
+                    <Database size={10} /> {dash.dataset}
+                  </div>
+                </div>
+              </div>
+              
+              <p className="text-sm text-foreground-secondary mb-5 flex-1">{dash.desc}</p>
+              
+              <div className="grid grid-cols-3 gap-2 mb-5 py-3 border-y border-border/50">
+                <div className="text-center">
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground">Records</p>
+                  <p className="text-xs font-semibold text-foreground mt-0.5">{dash.records}</p>
+                </div>
+                <div className="text-center border-l border-border/50">
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground">Columns</p>
+                  <p className="text-xs font-semibold text-foreground mt-0.5">{dash.cols}</p>
+                </div>
+                <div className="text-center border-l border-border/50">
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground">Quality</p>
+                  <p className="text-xs font-semibold text-success mt-0.5">{dash.quality}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Created {dash.date}</span>
+                <button onClick={() => onSelect(dash.id)} className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-hover">
+                  View Analytics <ArrowRight size={14} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

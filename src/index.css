@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F8FAFC;
+    --surface: #FFFFFF;
+    --sidebar: #FFFFFF;
+    --card: #FFFFFF;
+    
+    --border: #E2E8F0;
+    --input: #E2E8F0;
+    --ring: #6366F1;
+    
+    --foreground: #0F172A;
+    --foreground-secondary: #475569;
+    --muted-foreground: #64748B;
+    
+    --primary: #6366F1;
+    --primary-hover: #4F46E5;
+    --primary-foreground: #FFFFFF;
+    
+    --primary-light: rgba(99, 102, 241, 0.1);
+    --primary-light-2: rgba(99, 102, 241, 0.05);
+
+    --success: #22C55E;
+    --success-foreground: #FFFFFF;
+    
+    --warning: #F59E0B;
+    --warning-foreground: #FFFFFF;
+    
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: #0F172A;
+    --surface: #111827;
+    --sidebar: #111C30;
+    --card: #17243A;
+    
+    --border: rgba(148, 163, 184, 0.15);
+    --input: rgba(148, 163, 184, 0.15);
+    --ring: #6366F1;
+    
+    --foreground: #F8FAFC;
+    --foreground-secondary: #94A3B8;
+    --muted-foreground: #64748B;
+    
+    --primary: #6366F1;
+    --primary-hover: #8B5CF6;
+    --primary-foreground: #FFFFFF;
+    
+    --primary-light: rgba(99, 102, 241, 0.15);
+    --primary-light-2: rgba(99, 102, 241, 0.05);
+
+    --success: #22C55E;
+    --success-foreground: #FFFFFF;
+    
+    --warning: #F59E0B;
+    --warning-foreground: #FFFFFF;
+    
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
+  }
+  p {
+    @apply text-foreground-secondary;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
