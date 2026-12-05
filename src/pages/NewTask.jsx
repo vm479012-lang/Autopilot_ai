@@ -101,7 +101,7 @@ export default function NewTask({ onDashboardGenerated }) {
       formData.append('task', taskPrompt);
       formData.append('file', selectedFile);
 
-      const analyzeRes = await fetch('http://127.0.0.1:8000/api/analyze-csv', {
+      const analyzeRes = await fetch('/api/analyze-csv', {
         method: 'POST',
         body: formData
       });
