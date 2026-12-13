@@ -32,6 +32,28 @@ export default {
         card: {
           DEFAULT: "var(--card)",
           foreground: "var(--foreground)",
+          hover: "var(--card-hover)",
+        },
+        elevated: "var(--elevated)",
+        skeleton: "var(--skeleton)",
+        accent: {
+          purple: "var(--purple)",
+          cyan: "var(--cyan)",
+          blue: "var(--blue)",
+          teal: "var(--teal)",
+          indigo: "var(--indigo)",
+          pink: "var(--pink)",
+          violet: "var(--accent-violet)",
+          emerald: "var(--accent-emerald)",
+        },
+        tint: {
+          purple: "var(--tint-purple)",
+          cyan: "var(--tint-cyan)",
+          emerald: "var(--tint-emerald)",
+          orange: "var(--tint-orange)",
+          blue: "var(--tint-blue)",
+          pink: "var(--tint-pink)",
+          mint: "var(--tint-mint)",
         },
         success: {
           DEFAULT: "var(--success)",

@@ -8,7 +8,7 @@ export default function Settings({ theme, setTheme }) {
         <h1 className="text-xl font-bold text-foreground">System Settings & Theme</h1>
       </div>
 
-      <div className="bg-card border rounded-xl p-6 shadow-card space-y-8">
+      <div className="bg-tint-blue border rounded-xl p-6 shadow-card space-y-8">
         
         {/* Interface Theme */}
         <section>

@@ -9,8 +9,8 @@ export default function AreaChartComponent({ title, data, dataKey = 'value' }) {
         <AreaChart data={data} margin={{ top: 5, right: 0, bottom: 5, left: -20 }}>
           <defs>
             <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.3}/>
-              <stop offset="95%" stopColor="var(--primary)" stopOpacity={0}/>
+              <stop offset="5%" stopColor="var(--chart-area)" stopOpacity={0.3}/>
+              <stop offset="95%" stopColor="var(--chart-area)" stopOpacity={0}/>
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -19,7 +19,7 @@ export default function AreaChartComponent({ title, data, dataKey = 'value' }) {
           <Tooltip 
             contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '8px', fontSize: '12px' }}
           />
-          <Area type="monotone" dataKey={dataKey} stroke="var(--primary)" strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
+          <Area type="monotone" dataKey={dataKey} stroke="var(--chart-area)" strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
         </AreaChart>
       </ResponsiveContainer>
     </ChartCard>

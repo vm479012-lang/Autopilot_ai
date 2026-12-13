@@ -63,7 +63,7 @@ ${report.content}`);
 
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Left Column: Available Reports */}
-        <div className="lg:w-1/3 bg-card border rounded-xl shadow-card overflow-hidden h-fit">
+        <div className="lg:w-1/3 bg-tint-purple border rounded-xl shadow-card overflow-hidden h-fit">
           <div className="p-3 bg-surface/50 border-b">
             <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Available Reports</h3>
           </div>
@@ -72,7 +72,7 @@ ${report.content}`);
               <div 
                 key={r.id} 
                 onClick={() => setSelectedId(r.id)}
-                className={`p-4 cursor-pointer transition-colors ${selectedId === r.id ? 'bg-primary-light/30 border-l-2 border-primary' : 'hover:bg-surface/30'}`}
+                className={`p-4 cursor-pointer transition-colors ${selectedId === r.id ? 'bg-tint-blue border-l-2 border-primary' : 'hover:bg-tint-blue/40'}`}
               >
                 <h4 className={`text-sm font-bold ${selectedId === r.id ? 'text-primary' : 'text-foreground'}`}>{r.title}</h4>
                 <p className="text-[11px] text-muted-foreground mt-1">{r.date}</p>
@@ -82,7 +82,7 @@ ${report.content}`);
         </div>
 
         {/* Right Column: Report Detail */}
-        <div className="lg:w-2/3 bg-card border rounded-xl shadow-card p-5">
+        <div className="lg:w-2/3 bg-tint-blue border rounded-xl shadow-card p-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 pb-6 border-b">
             <div>
               <h2 className="text-lg font-bold text-foreground mb-1">{report.title}</h2>

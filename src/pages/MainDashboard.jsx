@@ -9,18 +9,18 @@ const kpis = [
 ];
 
 const agents = [
-  { name: 'AI Planner', icon: Bot, desc: 'Decomposes natural language tasks into workflows', color: 'bg-purple-500/20 text-purple-400 border border-purple-500/30' },
-  { name: 'Data Agent', icon: Database, desc: 'Profiles schemas, cleans data, computes KPIs', color: 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30' },
-  { name: 'Dashboard Agent', icon: LayoutDashboard, desc: 'Generates visualizations & visual encodings', color: 'bg-primary/20 text-primary border border-primary/30' },
-  { name: 'Report Agent', icon: FileText, desc: 'Drafts structured analytical reports', color: 'bg-green-500/20 text-green-400 border border-green-500/30' },
-  { name: 'Email Agent', icon: Mail, desc: 'Packages insights for stakeholder delivery', color: 'bg-orange-500/20 text-orange-400 border border-orange-500/30' },
+  { name: 'AI Planner', icon: Bot, desc: 'Decomposes natural language tasks into workflows', color: 'agent-purple border' },
+  { name: 'Data Agent', icon: Database, desc: 'Profiles schemas, cleans data, computes KPIs', color: 'agent-cyan border' },
+  { name: 'Dashboard Agent', icon: LayoutDashboard, desc: 'Generates visualizations & visual encodings', color: 'agent-blue border' },
+  { name: 'Report Agent', icon: FileText, desc: 'Drafts structured analytical reports', color: 'agent-mint border' },
+  { name: 'Email Agent', icon: Mail, desc: 'Packages insights for stakeholder delivery', color: 'agent-orange border' },
 ];
 
 export default function MainDashboard({ onNavigate }) {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-card border rounded-xl p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="gradient-welcome border border-border rounded-xl p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-foreground">Welcome to AutoPilot AI</h2>
           <p className="text-sm mt-1 text-foreground-secondary">
@@ -37,12 +37,15 @@ export default function MainDashboard({ onNavigate }) {
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {kpis.map((kpi, idx) => (
-          <div key={idx} className="bg-card border rounded-xl p-5 shadow-card flex flex-col items-center text-center">
-            <p className="text-[10px] font-bold text-muted-foreground tracking-wider mb-2">{kpi.label}</p>
-            <p className="text-2xl font-bold text-foreground">{kpi.value}</p>
-          </div>
-        ))}
+        {kpis.map((kpi, idx) => {
+          const tints = ['bg-tint-purple', 'bg-tint-cyan', 'bg-tint-mint', 'bg-tint-orange'];
+          return (
+            <div key={idx} className={`${tints[idx % tints.length]} border border-border rounded-xl p-5 shadow-card flex flex-col items-center text-center`}>
+              <p className="text-[10px] font-bold text-muted-foreground tracking-wider mb-2">{kpi.label}</p>
+              <p className="text-2xl font-bold text-foreground">{kpi.value}</p>
+            </div>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -51,17 +54,20 @@ export default function MainDashboard({ onNavigate }) {
           <h3 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Active Data Dashboards</h3>
           <div className="bg-card border rounded-xl shadow-card overflow-hidden">
             {[
-              { title: 'Operations Dashboard', dataset: 'operations.csv', icon: LayoutDashboard },
-              { title: 'Customer Churn Analysis', dataset: 'users_q3.csv', icon: LayoutDashboard },
-              { title: 'Financial Overview', dataset: 'finance_summary.csv', icon: LayoutDashboard }
+              { title: 'Operations Dashboard', dataset: 'operations.csv', icon: LayoutDashboard, dot: 'bg-purple-500' },
+              { title: 'Customer Churn Analysis', dataset: 'users_q3.csv', icon: LayoutDashboard, dot: 'bg-cyan-500' },
+              { title: 'Financial Overview', dataset: 'finance_summary.csv', icon: LayoutDashboard, dot: 'bg-emerald-500' }
             ].map((dash, i) => (
               <div key={i} className={`p-4 flex items-center justify-between ${i !== 2 ? 'border-b' : ''} hover:bg-surface/50 transition-colors cursor-pointer`} onClick={() => onNavigate('dashboards')}>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-md bg-primary-light text-primary flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-md bg-primary-light text-primary flex items-center justify-center shrink-0">
                     <dash.icon size={16} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-foreground">{dash.title}</h4>
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-1.5 h-1.5 rounded-full ${dash.dot} shrink-0`}></span>
+                      <h4 className="text-sm font-semibold text-foreground">{dash.title}</h4>
+                    </div>
                     <p className="text-xs text-muted-foreground mt-0.5">{dash.dataset}</p>
                   </div>
                 </div>

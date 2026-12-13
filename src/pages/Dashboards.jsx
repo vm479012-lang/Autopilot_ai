@@ -73,7 +73,7 @@ export default function Dashboards({ onSelect, onDelete, generatedDashboards = [
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {[0, 1].map(i => (
-            <div key={i} className="bg-card border rounded-xl p-5 shadow-card animate-pulse h-[220px]" />
+            <div key={i} className="bg-skeleton border border-border rounded-xl p-5 shadow-card animate-pulse h-[220px]" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
@@ -84,12 +84,12 @@ export default function Dashboards({ onSelect, onDelete, generatedDashboards = [
         <>
           {realDashboards.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Generated Dashboards</h3>
+              <h3 className="flex items-center gap-2 text-[13px] font-bold text-muted-foreground uppercase tracking-wider"><span className="w-2 h-2 rounded-full bg-purple-500"></span>Generated Dashboards</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {realDashboards.filter(d => d.title.toLowerCase().includes(searchQuery.toLowerCase()) || d.dataset.toLowerCase().includes(searchQuery.toLowerCase())).map((dash) => (
-                  <div key={dash.id} className="bg-card border rounded-xl p-5 shadow-card flex flex-col h-full hover:border-primary/40 transition-colors">
+                  <div key={dash.id} className="bg-tint-blue border rounded-xl p-5 shadow-card flex flex-col h-full hover:border-primary/40 transition-colors">
                     <div className="flex gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-lg agent-cyan border flex items-center justify-center shrink-0">
                         <LayoutDashboard size={20} />
                       </div>
                       <div className="flex-1">
@@ -138,10 +138,10 @@ export default function Dashboards({ onSelect, onDelete, generatedDashboards = [
 
           {demoDashboards.filter(d => d.title.toLowerCase().includes(searchQuery.toLowerCase()) || d.dataset.toLowerCase().includes(searchQuery.toLowerCase())).length > 0 && (
             <div className="space-y-3 pt-2">
-              <h3 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Demo Dashboards</h3>
+              <h3 className="flex items-center gap-2 text-[13px] font-bold text-muted-foreground uppercase tracking-wider"><span className="w-2 h-2 rounded-full bg-cyan-500"></span>Demo Dashboards</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {demoDashboards.filter(d => d.title.toLowerCase().includes(searchQuery.toLowerCase()) || d.dataset.toLowerCase().includes(searchQuery.toLowerCase())).map((dash) => (
-                  <div key={dash.id} className="bg-card border border-dashed rounded-xl p-5 shadow-card flex flex-col h-full hover:border-primary/40 transition-colors opacity-90">
+                  <div key={dash.id} className="bg-tint-purple border border-dashed rounded-xl p-5 shadow-card flex flex-col h-full hover:border-primary/40 transition-colors opacity-90">
                     <div className="flex gap-3 mb-3">
                       <div className="w-10 h-10 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
                         <LayoutDashboard size={20} />

@@ -171,7 +171,7 @@ export default function NewTask({ onDashboardGenerated }) {
   return (
     <div className="max-w-5xl mx-auto space-y-8 pb-10">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center shadow-lg shadow-primary/20">
+        <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center shadow-lg shadow-primary/20">
           <Sparkles className="text-white" size={20} />
         </div>
         <div>
@@ -182,8 +182,8 @@ export default function NewTask({ onDashboardGenerated }) {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.2)] space-y-6 relative overflow-hidden group">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-cyan-400 to-purple-500 opacity-75"></div>
+      <div className="gradient-composer border border-border rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.2)] space-y-6 relative overflow-hidden group">
+        <div className="absolute top-0 left-0 w-full h-1 gradient-top opacity-75"></div>
         
         {errorMsg && (
           <div className="p-4 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-xl font-bold flex items-center gap-2">
@@ -236,7 +236,7 @@ export default function NewTask({ onDashboardGenerated }) {
           
           {!selectedFile ? (
             <div 
-              className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all cursor-pointer ${dragOver ? 'border-cyan-400 bg-cyan-400/10 shadow-[0_0_20px_rgba(6,182,212,0.1)]' : 'border-border bg-surface hover:bg-surface/80 hover:border-primary/50'}`}
+              className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all cursor-pointer ${dragOver ? 'border-cyan-400 bg-cyan-400/10 shadow-[0_0_20px_rgba(6,182,212,0.1)]' : 'border-border gradient-upload hover:brightness-[0.98] hover:border-primary/50'}`}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
@@ -248,7 +248,7 @@ export default function NewTask({ onDashboardGenerated }) {
               <p className="text-sm font-bold text-foreground">Click or drag CSV file to upload</p>
               <p className="text-xs text-muted-foreground mt-1">Max size: 50MB</p>
               
-              <div className="mt-4 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all">
+              <div className="mt-4 px-4 py-1.5 rounded-full gradient-accent text-white text-xs font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all">
                 Browse Files
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function NewTask({ onDashboardGenerated }) {
         <button 
           onClick={handleRun}
           disabled={executionState === 'planning' || executionState === 'running'}
-          className="w-full flex items-center justify-center gap-2 py-4 bg-gradient-to-r from-primary to-purple-500 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:scale-[1.01] transition-all disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 py-4 gradient-brand text-white rounded-xl font-bold text-sm shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:scale-[1.01] transition-all disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed"
         >
           {executionState === 'planning' || executionState === 'running' ? (
             <>Running Automation Pipeline...</>
@@ -377,8 +377,8 @@ export default function NewTask({ onDashboardGenerated }) {
         )}
 
         {(executionState === 'completed' && analysisResult) && (
-          <div className="mt-6 border border-border rounded-xl bg-[#111827] overflow-hidden shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="bg-gradient-to-r from-success/20 to-transparent p-4 border-b border-border flex items-center justify-between">
+          <div className="mt-6 border border-border rounded-xl bg-elevated overflow-hidden shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="gradient-success p-4 border-b border-border flex items-center justify-between">
               <h3 className="text-sm font-bold text-success flex items-center gap-2">
                 <CheckCircle2 size={18} /> CSV Analysis Complete
               </h3>
@@ -392,7 +392,7 @@ export default function NewTask({ onDashboardGenerated }) {
                 </div>
                 <div className="bg-surface border border-border p-4 rounded-xl">
                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mb-1">Dimensions</p>
-                  <p className="text-sm text-foreground font-bold"><span className="text-cyan-400">{analysisResult.rows}</span> rows <br/> <span className="text-cyan-400">{analysisResult.columns}</span> cols</p>
+                  <p className="text-sm text-foreground font-bold"><span className="text-accent-cyan">{analysisResult.rows}</span> rows <br/> <span className="text-accent-cyan">{analysisResult.columns}</span> cols</p>
                 </div>
                 <div className="bg-surface border border-border p-4 rounded-xl">
                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mb-1">Missing Values</p>
@@ -411,7 +411,7 @@ export default function NewTask({ onDashboardGenerated }) {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {analysisResult.numeric_columns.map(col => (
-                      <span key={col} className="px-2.5 py-1 bg-purple-500/10 text-purple-300 text-[11px] font-bold rounded-md border border-purple-500/20">{col}</span>
+                      <span key={col} className="tag-purple px-2.5 py-1 text-[11px] font-bold rounded-md border">{col}</span>
                     ))}
                     {analysisResult.numeric_columns.length === 0 && <span className="text-xs text-muted-foreground">None</span>}
                   </div>
@@ -423,7 +423,7 @@ export default function NewTask({ onDashboardGenerated }) {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {analysisResult.categorical_columns.map(col => (
-                      <span key={col} className="px-2.5 py-1 bg-orange-500/10 text-orange-300 text-[11px] font-bold rounded-md border border-orange-500/20">{col}</span>
+                      <span key={col} className="tag-orange px-2.5 py-1 text-[11px] font-bold rounded-md border">{col}</span>
                     ))}
                     {analysisResult.categorical_columns.length === 0 && <span className="text-xs text-muted-foreground">None</span>}
                   </div>

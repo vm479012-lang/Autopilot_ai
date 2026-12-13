@@ -125,7 +125,7 @@ export default function DashboardDetail({ id, onBack, generatedDashboards = [] }
         <ArrowLeft size={14} /> Back to Dashboards
       </button>
 
-      <div className="bg-card border rounded-xl p-5 shadow-card flex flex-col md:flex-row md:items-start justify-between gap-4">
+      <div className="bg-tint-blue border rounded-xl p-5 shadow-card flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <h1 className="text-xl font-bold text-foreground">{dashboard.title}</h1>
@@ -206,7 +206,7 @@ export default function DashboardDetail({ id, onBack, generatedDashboards = [] }
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {dashboard.insights.map((insight, i) => (
-               <div key={i} className="bg-primary-light/50 border border-primary/20 rounded-xl p-4 flex gap-3">
+               <div key={i} className="bg-tint-purple border border-primary/20 rounded-xl p-4 flex gap-3">
                   <Sparkles className="text-primary shrink-0 mt-0.5" size={16} />
                   <p className="text-sm font-medium text-foreground leading-snug">{insight}</p>
                </div>

@@ -3,12 +3,12 @@ import { Home, Plus, LayoutDashboard, History, FileText, Settings, Sparkles } fr
 import { clsx } from 'clsx';
 
 const navItems = [
-  { id: 'home', label: 'Home', icon: Home, iconColor: 'text-indigo-400' },
-  { id: 'new_task', label: 'New Task', icon: Plus, badge: 'Agent', iconColor: 'text-purple-400' },
-  { id: 'dashboards', label: 'Dashboards', icon: LayoutDashboard, badge: 'New', iconColor: 'text-cyan-400' },
-  { id: 'task_history', label: 'Task History', icon: History, iconColor: 'text-slate-400' },
-  { id: 'reports', label: 'Reports', icon: FileText, iconColor: 'text-green-400' },
-  { id: 'settings', label: 'Settings', icon: Settings, iconColor: 'text-slate-400' },
+  { id: 'home', label: 'Home', icon: Home, iconColor: 'nav-home' },
+  { id: 'new_task', label: 'New Task', icon: Plus, badge: 'Agent', iconColor: 'nav-task' },
+  { id: 'dashboards', label: 'Dashboards', icon: LayoutDashboard, badge: 'New', iconColor: 'nav-dash' },
+  { id: 'task_history', label: 'Task History', icon: History, iconColor: 'nav-history' },
+  { id: 'reports', label: 'Reports', icon: FileText, iconColor: 'nav-reports' },
+  { id: 'settings', label: 'Settings', icon: Settings, iconColor: 'nav-settings' },
 ];
 
 export default function Sidebar({ currentView, setCurrentView, isOpen, setIsOpen }) {
@@ -39,7 +39,7 @@ export default function Sidebar({ currentView, setCurrentView, isOpen, setIsOpen
           className="p-5 flex items-center gap-2.5 border-b border-border/50 cursor-pointer hover:bg-surface transition-colors"
           onClick={() => handleNavClick('home')}
         >
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center shadow-md shadow-primary/20 shrink-0">
+          <div className="w-7 h-7 rounded-lg gradient-brand flex items-center justify-center shadow-md shadow-primary/20 shrink-0">
             <Sparkles className="text-white" size={14} />
           </div>
           <div className="overflow-hidden">
@@ -65,7 +65,7 @@ export default function Sidebar({ currentView, setCurrentView, isOpen, setIsOpen
                   className={clsx(
                     "w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium transition-all relative group",
                     isActive 
-                      ? 'bg-gradient-to-r from-primary/10 to-purple-500/10 text-foreground shadow-[inset_2px_0_0_0_#6366F1]' 
+                      ? 'nav-active text-foreground shadow-[inset_2px_0_0_0_var(--primary)]'
                       : 'text-foreground-secondary hover:text-foreground hover:bg-surface hover:shadow-sm'
                   )}
                 >
@@ -91,7 +91,7 @@ export default function Sidebar({ currentView, setCurrentView, isOpen, setIsOpen
         </div>
         
         <div className="p-4 border-t border-border/50 bg-background/50">
-          <div className="bg-card border border-primary/20 rounded-lg p-3 shadow-[0_0_15px_rgba(99,102,241,0.1)]">
+          <div className="bg-tint-purple border border-primary/20 rounded-lg p-3 shadow-[0_0_15px_rgba(121,86,232,0.12)]">
             <h4 className="text-[11px] font-bold text-foreground mb-1 flex items-center gap-1">
               <Sparkles size={10} className="text-primary" /> Phase 1 + Preview
             </h4>

@@ -3,7 +3,7 @@ import React from 'react';
 export default function DataQualityCard({ quality }) {
   if (!quality) return null;
   return (
-    <div className="bg-card border rounded-xl p-5 shadow-card flex flex-col md:flex-row gap-6 items-center">
+    <div className="bg-tint-mint border border-border rounded-xl p-5 shadow-card flex flex-col md:flex-row gap-6 items-center">
       <div className="w-24 h-24 rounded-full border-4 border-success flex items-center justify-center shrink-0">
         <div className="text-center">
           <p className="text-2xl font-bold text-foreground leading-none">{quality.completeness}<span className="text-sm">%</span></p>

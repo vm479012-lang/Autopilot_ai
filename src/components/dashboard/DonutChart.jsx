@@ -2,7 +2,7 @@ import React from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend } from 'recharts';
 import ChartCard from './ChartCard';
 
-const COLORS = ['var(--primary)', 'var(--warning)', 'var(--destructive)', '#8B7CF7', '#34D399'];
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
 
 export default function DonutChartComponent({ title, data }) {
   return (
