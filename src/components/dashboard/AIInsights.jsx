@@ -3,7 +3,7 @@ import { Sparkles, TrendingUp, AlertTriangle } from 'lucide-react';
 
 export default function AIInsights() {
   return (
-    <div className="bg-gradient-to-br from-primary-light to-card border border-primary/20 rounded-2xl p-6 shadow-card relative overflow-hidden">
+    <div className="gradient-soft border border-primary/20 rounded-2xl p-6 shadow-card relative overflow-hidden">
       <div className="absolute -top-10 -right-10 text-primary opacity-5">
         <Sparkles size={150} />
       </div>

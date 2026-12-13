@@ -14,7 +14,7 @@ export default function BarChartComponent({ title, data, dataKey = 'count' }) {
             cursor={{ fill: 'var(--surface)' }}
             contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '8px', fontSize: '12px' }}
           />
-          <Bar dataKey={dataKey} fill="var(--primary)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+          <Bar dataKey={dataKey} fill="var(--chart-bar)" radius={[4, 4, 0, 0]} maxBarSize={40} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

@@ -13,7 +13,7 @@ export default function LineChartComponent({ title, data, dataKey = 'value' }) {
           <Tooltip 
             contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '8px', fontSize: '12px' }}
           />
-          <Line type="monotone" dataKey={dataKey} stroke="var(--primary)" strokeWidth={2} dot={{ r: 3, fill: 'var(--primary)' }} activeDot={{ r: 5 }} />
+          <Line type="monotone" dataKey={dataKey} stroke="var(--chart-line)" strokeWidth={2} dot={{ r: 3, fill: 'var(--chart-line)' }} activeDot={{ r: 5 }} />
         </LineChart>
       </ResponsiveContainer>
     </ChartCard>

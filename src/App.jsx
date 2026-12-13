@@ -181,7 +181,7 @@ export default function App() {
       />
       
       <main className="flex-1 flex flex-col h-full relative z-10 overflow-hidden">
-        <header ref={headerRef} className="h-16 border-b border-border bg-card flex items-center justify-between px-4 md:px-8 shrink-0 relative z-30 shadow-sm">
+        <header ref={headerRef} className="h-16 border-b border-border bg-tint-blue flex items-center justify-between px-4 md:px-8 shrink-0 relative z-30 shadow-[0_1px_3px_rgba(121,86,232,0.05)]">
           <div className="flex items-center gap-3">
             <button 
               className="md:hidden p-2 -ml-2 text-muted-foreground hover:text-primary transition-colors"
@@ -315,7 +315,7 @@ export default function App() {
                  className="flex items-center gap-2 pl-2 md:pl-4 md:border-l border-border cursor-pointer group"
                  aria-label="Open profile menu"
                >
-                 <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-primary-hover text-white flex items-center justify-center text-xs font-bold shadow-md group-hover:shadow-lg transition-all shrink-0">
+                 <div className="w-8 h-8 rounded-full gradient-brand text-white flex items-center justify-center text-xs font-bold shadow-md group-hover:shadow-lg transition-all shrink-0">
                    MC
                  </div>
                  <div className="hidden md:block">

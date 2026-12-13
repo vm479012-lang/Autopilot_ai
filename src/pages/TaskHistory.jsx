@@ -55,14 +55,14 @@ export default function TaskHistory({ onViewDashboard, onViewReport }) {
       {loading ? (
         <div className="bg-card border rounded-xl shadow-card overflow-hidden">
           <div className="p-6 animate-pulse space-y-3">
-            <div className="h-5 bg-surface rounded w-2/3"></div>
-            <div className="h-4 bg-surface rounded w-1/2"></div>
+            <div className="h-5 bg-skeleton rounded w-2/3"></div>
+            <div className="h-4 bg-skeleton rounded w-1/2"></div>
           </div>
         </div>
       ) : realTasks.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Persisted Tasks</h2>
-          <div className="bg-card border rounded-xl shadow-card overflow-hidden">
+          <h2 className="flex items-center gap-2 text-[13px] font-bold text-muted-foreground uppercase tracking-wider"><span className="w-2 h-2 rounded-full bg-purple-500"></span>Persisted Tasks</h2>
+          <div className="bg-tint-blue border rounded-xl shadow-card overflow-hidden">
             <div className="divide-y divide-border">
               {realTasks.map((task) => (
                 <div key={task.task_id} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface/30 transition-colors">
@@ -105,8 +105,8 @@ export default function TaskHistory({ onViewDashboard, onViewReport }) {
       )}
 
       <div className="space-y-4">
-        <h2 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Demo Tasks</h2>
-        <div className="bg-card border rounded-xl shadow-card overflow-hidden">
+        <h2 className="flex items-center gap-2 text-[13px] font-bold text-muted-foreground uppercase tracking-wider"><span className="w-2 h-2 rounded-full bg-cyan-500"></span>Demo Tasks</h2>
+        <div className="bg-tint-purple border rounded-xl shadow-card overflow-hidden">
           <div className="divide-y divide-border">
             {mockTasks.map((task, i) => (
               <div key={i} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface/30 transition-colors">

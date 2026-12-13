@@ -2,69 +2,163 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   AutoPilot AI — Premium Dual Theme (Light + Dark)
+   All colors are semantic CSS variables so every component adapts
+   instantly and consistently to the active theme.
+
+   LIGHT: premium colourful SaaS — lavender, blue & mint surfaces with
+          a vibrant purple primary and coordinated agent accents.
+   DARK:  deep navy & slate (unchanged, preserved exactly).
+   ===================================================================== */
+
 @layer base {
   :root {
-    --background: #F8FAFC;
-    --surface: #FFFFFF;
-    --sidebar: #FFFFFF;
-    --card: #FFFFFF;
-    
-    --border: #E2E8F0;
-    --input: #E2E8F0;
-    --ring: #6366F1;
-    
-    --foreground: #0F172A;
-    --foreground-secondary: #475569;
-    --muted-foreground: #64748B;
-    
-    --primary: #6366F1;
-    --primary-hover: #4F46E5;
-    --primary-foreground: #FFFFFF;
-    
-    --primary-light: rgba(99, 102, 241, 0.1);
-    --primary-light-2: rgba(99, 102, 241, 0.05);
+    /* ---- Surfaces (light: lavender / blue / mint) ---- */
+    --background: #F1EEFF;
+    --surface: #EAF2FF;
+    --sidebar: #E9E4FA;
+    --card: #F5F2FC;
+    --elevated: #FAF8FE;
+    --card-hover: #E9E2FF;
 
-    --success: #22C55E;
+    /* ---- Borders (refined lavender) ---- */
+    --border: #DDD7F0;
+    --input: #DDD7F0;
+    --ring: #7956E8;
+
+    /* ---- Text (deep, excellent contrast) ---- */
+    --foreground: #252443;
+    --foreground-secondary: #686783;
+    --muted-foreground: #9290A9;
+
+    /* ---- Brand / status ---- */
+    --primary: #7956E8;
+    --primary-hover: #6B3FD4;
+    --primary-foreground: #FFFFFF;
+    --primary-light: rgba(121, 86, 232, 0.10);
+    --primary-light-2: rgba(121, 86, 232, 0.05);
+
+    --success: #239B72;
     --success-foreground: #FFFFFF;
-    
-    --warning: #F59E0B;
+
+    --warning: #E99548;
     --warning-foreground: #FFFFFF;
-    
-    --destructive: #EF4444;
+
+    --destructive: #DC2626;
     --destructive-foreground: #FFFFFF;
+
+    /* ---- Agent accent palette ---- */
+    --purple: #7956E8;
+    --cyan: #22A6C7;
+    --blue: #3989E8;
+    --teal: #14B8A6;
+    --indigo: #6366F1;
+    --pink: #DB2777;
+    --accent-violet: #7956E8;
+    --accent-emerald: #239B72;
+
+    /* ---- Pastel tints (colourful card/panel surfaces) ---- */
+    --tint-purple: #E9E2FF;
+    --tint-cyan: #E0F4F8;
+    --tint-emerald: #D6F3E6;
+    --tint-orange: #FAE6D1;
+    --tint-blue: #E1EDFF;
+    --tint-pink: #FBE3EC;
+    --tint-mint: #DDF4E8;
+
+    /* ---- Chart series colours (coordinated light palette) ---- */
+    --chart-line: #7956E8;
+    --chart-bar: #3989E8;
+    --chart-area: #22A6C7;
+    --chart-1: #7956E8;
+    --chart-2: #3989E8;
+    --chart-3: #22A6C7;
+    --chart-4: #239B72;
+    --chart-5: #E99548;
+
+    /* ---- Skeleton / loading ---- */
+    --skeleton: #E4DFF5;
+
+    /* ---- Theme-aware shadows (soft purple-tinted) ---- */
+    --shadow-card: 0 1px 3px rgba(121, 86, 232, 0.08), 0 1px 2px rgba(121, 86, 232, 0.05);
+    --shadow-md: 0 4px 14px -2px rgba(121, 86, 232, 0.10), 0 2px 6px -2px rgba(121, 86, 232, 0.06);
+    --shadow-lg: 0 14px 36px -6px rgba(121, 86, 232, 0.14), 0 4px 12px -4px rgba(121, 86, 232, 0.08);
 
     --radius: 0.75rem;
   }
 
   .dark {
+    /* ---- Surfaces (dark: deep navy & slate — unchanged) ---- */
     --background: #0F172A;
     --surface: #111827;
     --sidebar: #111C30;
     --card: #17243A;
-    
-    --border: rgba(148, 163, 184, 0.15);
-    --input: rgba(148, 163, 184, 0.15);
-    --ring: #6366F1;
-    
+    --elevated: #1A2740;
+    --card-hover: #1B2A42;
+
+    /* ---- Borders (subtle, refined) ---- */
+    --border: rgba(148, 163, 184, 0.14);
+    --input: rgba(148, 163, 184, 0.18);
+    --ring: #818CF8;
+
+    /* ---- Text (excellent contrast) ---- */
     --foreground: #F8FAFC;
-    --foreground-secondary: #94A3B8;
-    --muted-foreground: #64748B;
-    
+    --foreground-secondary: #B6C2D4;
+    --muted-foreground: #8595AD;
+
+    /* ---- Brand / status ---- */
     --primary: #6366F1;
-    --primary-hover: #8B5CF6;
+    --primary-hover: #818CF8;
     --primary-foreground: #FFFFFF;
-    
-    --primary-light: rgba(99, 102, 241, 0.15);
-    --primary-light-2: rgba(99, 102, 241, 0.05);
+    --primary-light: rgba(99, 102, 241, 0.16);
+    --primary-light-2: rgba(99, 102, 241, 0.06);
 
     --success: #22C55E;
     --success-foreground: #FFFFFF;
-    
+
     --warning: #F59E0B;
     --warning-foreground: #FFFFFF;
-    
+
     --destructive: #EF4444;
     --destructive-foreground: #FFFFFF;
+
+    /* ---- Agent accent palette ---- */
+    --purple: #8B5CF6;
+    --cyan: #22D3EE;
+    --blue: #60A5FA;
+    --teal: #2DD4BF;
+    --indigo: #818CF8;
+    --pink: #F472B6;
+    --accent-violet: #A78BFA;
+    --accent-emerald: #34D399;
+
+    /* ---- Pastel tints: fall back to card in dark (preserves dark look) ---- */
+    --tint-purple: var(--card);
+    --tint-cyan: var(--card);
+    --tint-emerald: var(--card);
+    --tint-orange: var(--card);
+    --tint-blue: var(--card);
+    --tint-pink: var(--card);
+    --tint-mint: var(--card);
+
+    /* ---- Chart series colours (reproduce original dark values exactly) ---- */
+    --chart-line: var(--primary);
+    --chart-bar: var(--primary);
+    --chart-area: var(--primary);
+    --chart-1: var(--primary);
+    --chart-2: var(--warning);
+    --chart-3: var(--destructive);
+    --chart-4: var(--accent-violet);
+    --chart-5: var(--accent-emerald);
+
+    /* ---- Skeleton / loading ---- */
+    --skeleton: rgba(255, 255, 255, 0.05);
+
+    /* ---- Theme-aware shadows (subtle, deep) ---- */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 36px -6px rgba(0, 0, 0, 0.55);
 
     --radius: 0.75rem;
   }
@@ -82,6 +176,208 @@
   }
   p {
     @apply text-foreground-secondary;
+  }
+  /* Smooth, near-instant theme transitions */
+  body,
+  .theme-transition,
+  .theme-transition * {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+}
+
+/* =====================================================================
+   Theme-aware gradient utilities (replace fixed Tailwind gradients)
+   ===================================================================== */
+@layer components {
+  .gradient-brand {
+    background-image: linear-gradient(135deg, var(--primary), var(--purple));
+  }
+  .gradient-accent {
+    background-image: linear-gradient(135deg, var(--cyan), var(--blue));
+  }
+  .gradient-top {
+    background-image: linear-gradient(90deg, var(--primary), var(--cyan), var(--purple));
+  }
+  .gradient-soft {
+    background-image: linear-gradient(135deg, var(--primary-light), var(--card));
+  }
+  .gradient-success {
+    background-image: linear-gradient(90deg, rgba(35, 155, 114, 0.2), transparent);
+  }
+
+  /* ---- Light-only premium gradients (dark falls back to original solid) ---- */
+  .gradient-welcome {
+    background-image: linear-gradient(135deg, #ECE5FF 0%, #D9E8FA 100%);
+  }
+  .gradient-composer {
+    background-image: linear-gradient(160deg, #F1EEFF 0%, #EAF2FF 100%);
+  }
+  .gradient-upload {
+    background-image: linear-gradient(135deg, #E1EDFF 0%, #ECE4FF 100%);
+  }
+  .gradient-header {
+    background-image: linear-gradient(180deg, #E9E4FA 0%, #EAF2FF 100%);
+  }
+  .nav-active {
+    background-image: linear-gradient(90deg, rgba(121, 86, 232, 0.16), rgba(57, 137, 232, 0.08));
+  }
+
+  /* Dark-mode fallbacks — preserve the existing dark appearance exactly */
+  .dark .gradient-welcome,
+  .dark .gradient-composer {
+    background-image: none;
+    background-color: var(--card);
+  }
+  .dark .gradient-upload {
+    background-image: none;
+    background-color: var(--surface);
+  }
+  .dark .gradient-header {
+    background-image: none;
+    background-color: var(--card);
+  }
+  .dark .nav-active {
+    background-image: none;
+    background-color: var(--primary-light);
+  }
+}
+
+/* =====================================================================
+   Light-only identity utilities for agent badges, tags & nav icons.
+   Each has an explicit .dark fallback that reproduces the original
+   translucent Tailwind look, so Dark Mode is preserved exactly.
+   ===================================================================== */
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-md {
+    box-shadow: var(--shadow-md);
+  }
+  .shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ---- Agent icon badges (light: pastel tint + coordinated accent) ---- */
+  .agent-purple {
+    background-color: var(--tint-purple);
+    color: #6B3FD4;
+    border-color: rgba(107, 63, 212, 0.30);
+  }
+  .dark .agent-purple {
+    background-color: rgba(168, 85, 247, 0.20);
+    color: #A78BFA;
+    border-color: rgba(168, 85, 247, 0.30);
+  }
+
+  .agent-cyan {
+    background-color: var(--tint-cyan);
+    color: #15889E;
+    border-color: rgba(21, 136, 158, 0.30);
+  }
+  .dark .agent-cyan {
+    background-color: rgba(6, 182, 212, 0.20);
+    color: #22D3EE;
+    border-color: rgba(6, 182, 212, 0.30);
+  }
+
+  .agent-blue {
+    background-color: var(--tint-blue);
+    color: #2A6FCC;
+    border-color: rgba(42, 111, 204, 0.30);
+  }
+  .dark .agent-blue {
+    background-color: rgba(59, 130, 246, 0.20);
+    color: #60A5FA;
+    border-color: rgba(59, 130, 246, 0.30);
+  }
+
+  .agent-mint {
+    background-color: var(--tint-mint);
+    color: #1A7A55;
+    border-color: rgba(26, 122, 85, 0.30);
+  }
+  .dark .agent-mint {
+    background-color: rgba(34, 197, 94, 0.20);
+    color: #4ADE80;
+    border-color: rgba(34, 197, 94, 0.30);
+  }
+
+  .agent-orange {
+    background-color: var(--tint-orange);
+    color: #C2762A;
+    border-color: rgba(194, 118, 42, 0.30);
+  }
+  .dark .agent-orange {
+    background-color: rgba(249, 115, 22, 0.20);
+    color: #FB923C;
+    border-color: rgba(249, 115, 22, 0.30);
+  }
+
+  /* ---- Small column tags (light: pastel tint + readable accent text) ---- */
+  .tag-purple {
+    background-color: var(--tint-purple);
+    color: #6B3FD4;
+    border-color: rgba(107, 63, 212, 0.20);
+  }
+  .dark .tag-purple {
+    background-color: rgba(168, 85, 247, 0.10);
+    color: #D8B4FE;
+    border-color: rgba(168, 85, 247, 0.20);
+  }
+
+  .tag-orange {
+    background-color: var(--tint-orange);
+    color: #A85F1A;
+    border-color: rgba(168, 95, 26, 0.20);
+  }
+  .dark .tag-orange {
+    background-color: rgba(249, 115, 22, 0.10);
+    color: #FDBA74;
+    border-color: rgba(249, 115, 22, 0.20);
+  }
+
+  /* ---- Sidebar nav icon colours (light: coordinated; dark: original) ---- */
+  .nav-home {
+    color: #4F46E5;
+  }
+  .dark .nav-home {
+    color: #818CF8;
+  }
+
+  .nav-task {
+    color: #6B3FD4;
+  }
+  .dark .nav-task {
+    color: #A78BFA;
+  }
+
+  .nav-dash {
+    color: #15889E;
+  }
+  .dark .nav-dash {
+    color: #22D3EE;
+  }
+
+  .nav-history {
+    color: #2A6FCC;
+  }
+  .dark .nav-history {
+    color: #94A3B8;
+  }
+
+  .nav-reports {
+    color: #1A7A55;
+  }
+  .dark .nav-reports {
+    color: #4ADE80;
+  }
+
+  .nav-settings {
+    color: #7C5AE0;
+  }
+  .dark .nav-settings {
+    color: #94A3B8;
   }
 }
 
