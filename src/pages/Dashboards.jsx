@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, LayoutDashboard, Database, ArrowRight, Search, UploadCloud, Trash2, AlertCircle } from 'lucide-react';
 import { dashboardsList } from '../data/mockDashboards';
 
