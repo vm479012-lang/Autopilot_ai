@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Database, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Database, X, AlertCircle } from 'lucide-react';
 
 const mockTasks = [
   { id: 'TSK-1042', title: 'Q3 Churn Analysis', status: 'Completed', dataset: 'users_q3.csv', rows: '9,551', duration: '45s', date: 'Oct 24, 2026', agents: ['Planner', 'Data', 'Dashboard'], type: 'dashboard' },
@@ -9,6 +9,28 @@ const mockTasks = [
 
 export default function TaskHistory({ onViewDashboard, onViewReport }) {
   const [logModal, setLogModal] = useState(null);
+  const [realTasks, setRealTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/tasks')
+      .then(res => {
+        if (!res.ok) throw new Error(`Failed to load tasks (HTTP ${res.status})`);
+        return res.json();
+      })
+      .then(data => {
+        if (active) setRealTasks(data.tasks || []);
+      })
+      .catch(err => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
 
   const handleViewOutput = (task) => {
     if (task.type === 'dashboard') {
@@ -24,52 +46,113 @@ export default function TaskHistory({ onViewDashboard, onViewReport }) {
         <h1 className="text-xl font-bold text-foreground">Task Execution History</h1>
       </div>
 
-      <div className="bg-card border rounded-xl shadow-card overflow-hidden">
-        <div className="divide-y divide-border">
-          {mockTasks.map((task, i) => (
-            <div key={i} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface/30 transition-colors">
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-sm font-bold text-foreground">{task.title}</h3>
-                  <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
-                    task.status === 'Completed' ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'
-                  }`}>
-                    {task.status}
-                  </span>
+      {error && (
+        <div className="p-4 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-xl font-bold flex items-center gap-2">
+          <AlertCircle size={16} /> {error}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="bg-card border rounded-xl shadow-card overflow-hidden">
+          <div className="p-6 animate-pulse space-y-3">
+            <div className="h-5 bg-surface rounded w-2/3"></div>
+            <div className="h-4 bg-surface rounded w-1/2"></div>
+          </div>
+        </div>
+      ) : realTasks.length > 0 && (
+        <div className="space-y-4">
+          <h2 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Persisted Tasks</h2>
+          <div className="bg-card border rounded-xl shadow-card overflow-hidden">
+            <div className="divide-y divide-border">
+              {realTasks.map((task) => (
+                <div key={task.task_id} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface/30 transition-colors">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="text-sm font-bold text-foreground">{task.description || task.filename}</h3>
+                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
+                        task.status === 'Completed' ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'
+                      }`}>
+                        {task.status}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground mt-2">
+                      <span className="font-mono bg-surface px-1.5 py-0.5 rounded border flex items-center gap-1"><Database size={10}/> {task.filename}</span>
+                      <span>{task.rows} rows</span>
+                      <span>{task.columns} columns</span>
+                      <span>{new Date(task.created_at).toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <div className="flex gap-1">
+                      <span className="px-1.5 py-0.5 bg-cyan-400/10 border border-cyan-400/20 rounded text-[9px] font-semibold text-cyan-300">Data</span>
+                    </div>
+                    {task.dashboard_id ? (
+                      <button
+                        onClick={() => onViewDashboard(task.dashboard_id)}
+                        className="px-3 py-1.5 bg-primary-light text-primary text-xs font-semibold rounded hover:bg-primary hover:text-white transition-colors"
+                      >
+                        View Output
+                      </button>
+                    ) : (
+                      <span className="px-3 py-1.5 bg-surface text-foreground-secondary text-xs font-semibold rounded border">No Dashboard</span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground mt-2">
-                  <span className="font-mono bg-surface px-1.5 py-0.5 rounded border flex items-center gap-1"><Database size={10}/> {task.dataset}</span>
-                  <span>{task.rows} rows</span>
-                  <span>{task.duration}</span>
-                  <span>{task.date}</span>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="flex gap-1">
-                  {task.agents.map(a => (
-                    <span key={a} className="px-1.5 py-0.5 bg-surface border rounded text-[9px] font-semibold text-foreground-secondary">{a}</span>
-                  ))}
-                </div>
-                
-                {task.status === 'Completed' ? (
-                  <button 
-                    onClick={() => handleViewOutput(task)}
-                    className="px-3 py-1.5 bg-primary-light text-primary text-xs font-semibold rounded hover:bg-primary hover:text-white transition-colors"
-                  >
-                    View Output
-                  </button>
-                ) : (
-                  <button 
-                    onClick={() => setLogModal(task)}
-                    className="px-3 py-1.5 bg-surface text-foreground-secondary text-xs font-semibold rounded hover:bg-border transition-colors"
-                  >
-                    View Logs
-                  </button>
-                )}
-              </div>
+              ))}
             </div>
-          ))}
+          </div>
+        </div>
+      )}
+
+      <div className="space-y-4">
+        <h2 className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider">Demo Tasks</h2>
+        <div className="bg-card border rounded-xl shadow-card overflow-hidden">
+          <div className="divide-y divide-border">
+            {mockTasks.map((task, i) => (
+              <div key={i} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface/30 transition-colors">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="text-sm font-bold text-foreground">{task.title}</h3>
+                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
+                      task.status === 'Completed' ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'
+                    }`}>
+                      {task.status}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground mt-2">
+                    <span className="font-mono bg-surface px-1.5 py-0.5 rounded border flex items-center gap-1"><Database size={10}/> {task.dataset}</span>
+                    <span>{task.rows} rows</span>
+                    <span>{task.duration}</span>
+                    <span>{task.date}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 shrink-0">
+                  <div className="flex gap-1">
+                    {task.agents.map(a => (
+                      <span key={a} className="px-1.5 py-0.5 bg-surface border rounded text-[9px] font-semibold text-foreground-secondary">{a}</span>
+                    ))}
+                  </div>
+
+                  {task.status === 'Completed' ? (
+                    <button
+                      onClick={() => handleViewOutput(task)}
+                      className="px-3 py-1.5 bg-primary-light text-primary text-xs font-semibold rounded hover:bg-primary hover:text-white transition-colors"
+                    >
+                      View Output
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setLogModal(task)}
+                      className="px-3 py-1.5 bg-surface text-foreground-secondary text-xs font-semibold rounded hover:bg-border transition-colors"
+                    >
+                      View Logs
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

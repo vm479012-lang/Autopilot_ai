@@ -38,6 +38,8 @@ export default function App() {
   }, [theme]);
   
   const [generatedDashboards, setGeneratedDashboards] = useState([]);
+  const [dashboardsLoading, setDashboardsLoading] = useState(true);
+  const [dashboardsError, setDashboardsError] = useState('');
 
   // UI States
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -92,8 +94,56 @@ export default function App() {
     setCurrentView('reports');
   };
   
+  // Fetch persisted dashboards from the backend so they survive refreshes.
+  const fetchDashboards = async () => {
+    setDashboardsLoading(true);
+    setDashboardsError('');
+    try {
+      const res = await fetch('/api/dashboards');
+      if (!res.ok) throw new Error(`Failed to load dashboards (HTTP ${res.status})`);
+      const data = await res.json();
+      const mapped = (data.dashboards || []).map(d => ({
+        id: d.dashboard_id,
+        title: d.title,
+        description: d.description,
+        dataset: d.dataset_filename,
+        records: String(d.records),
+        cols: String(d.columns),
+        quality: { completeness: d.completeness, missing: d.missing_values, duplicates: d.duplicates, fields: d.columns },
+        created_at: d.created_at,
+        is_demo: false,
+      }));
+      setGeneratedDashboards(mapped);
+    } catch (err) {
+      setDashboardsError(err.message);
+    } finally {
+      setDashboardsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDashboards();
+  }, []);
+
+  const handleDeleteDashboard = async (dashboardId) => {
+    try {
+      const res = await fetch(`/api/dashboards/${dashboardId}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Failed to delete dashboard');
+      setGeneratedDashboards(prev => prev.filter(d => d.id !== dashboardId));
+    } catch (err) {
+      setDashboardsError(err.message);
+    }
+  };
+
   const handleDashboardGenerated = (dashboardData) => {
-    setGeneratedDashboards(prev => [dashboardData, ...prev]);
+    setGeneratedDashboards(prev => [{
+      ...dashboardData,
+      description: dashboardData.description || 'AI Generated Dashboard',
+      records: String(dashboardData.records || '0'),
+      cols: String(dashboardData.cols || '0'),
+      created_at: new Date().toISOString(),
+      is_demo: false,
+    }, ...prev]);
     setSelectedDashboard(dashboardData.id);
     setCurrentView('dashboard_detail');
   };
@@ -300,7 +350,7 @@ export default function App() {
         <div className="flex-1 overflow-y-auto p-4 md:p-8">
           {currentView === 'home' && <MainDashboard onNavigate={handleNavigate} />}
           {currentView === 'new_task' && <NewTask onDashboardGenerated={handleDashboardGenerated} />}
-          {currentView === 'dashboards' && <Dashboards onSelect={handleViewDashboard} generatedDashboards={generatedDashboards} />}
+          {currentView === 'dashboards' && <Dashboards onSelect={handleViewDashboard} onDelete={handleDeleteDashboard} generatedDashboards={generatedDashboards} loading={dashboardsLoading} error={dashboardsError} />}
           {currentView === 'dashboard_detail' && <DashboardDetail id={selectedDashboard} onBack={() => setCurrentView('dashboards')} generatedDashboards={generatedDashboards} />}
           {currentView === 'task_history' && <TaskHistory onViewDashboard={handleViewDashboard} onViewReport={handleViewReport} />}
           {currentView === 'reports' && <Reports initialReportId={selectedReport} />}

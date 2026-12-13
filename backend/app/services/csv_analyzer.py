@@ -6,7 +6,7 @@ def analyze_csv(file_stream, filename: str) -> dict:
     df = pd.read_csv(file_stream)
     
     numeric_columns = df.select_dtypes(include=['number']).columns.tolist()
-    categorical_columns = df.select_dtypes(include=['object', 'category']).columns.tolist()
+    categorical_columns = df.select_dtypes(include=['object', 'str', 'category']).columns.tolist()
     
     # Missing values
     missing_values = int(df.isnull().sum().sum())
