@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { UploadCloud, FileText, Play, X, File, CheckCircle2, BrainCircuit, Database, Mail, Sparkles, ArrowRight } from 'lucide-react';
+import { UploadCloud, FileText, Play, X, File, CheckCircle2, BrainCircuit, Database, Mail, Sparkles, ArrowRight, LayoutDashboard } from 'lucide-react';
 
 export default function NewTask({ onDashboardGenerated }) {
   const [taskPrompt, setTaskPrompt] = useState('');
@@ -76,7 +76,7 @@ export default function NewTask({ onDashboardGenerated }) {
     setExecutionState('planning');
     setGeneratedPlan(null);
     setAnalysisResult(null);
-    setPipelineAgents(['AI Planner', 'Data Agent', 'Report Agent', 'Email Agent']); 
+    setPipelineAgents(['AI Planner', 'Data Agent', 'Dashboard Agent', 'Report Agent', 'Email Agent']);
     setCurrentAgentIndex(0);
 
     try {
@@ -101,7 +101,7 @@ export default function NewTask({ onDashboardGenerated }) {
       formData.append('task', taskPrompt);
       formData.append('file', selectedFile);
 
-      const analyzeRes = await fetch('http://127.0.0.1:8000/api/analyze-csv', {
+      const analyzeRes = await fetch('/api/analyze-csv', {
         method: 'POST',
         body: formData
       });
@@ -117,16 +117,44 @@ export default function NewTask({ onDashboardGenerated }) {
       
       setAnalysisResult(analyzeData.metadata);
 
-      // 3. Report Agent (Simulated)
+      // 3. Dashboard Agent (REAL FastAPI + Pandas, persisted to SQLite)
       setCurrentAgentIndex(2);
-      await new Promise(r => setTimeout(r, 1200));
 
-      // 4. Email Agent (Simulated)
+      const dashFormData = new FormData();
+      dashFormData.append('file', selectedFile);
+      dashFormData.append('task', taskPrompt);
+      dashFormData.append('metadata', JSON.stringify(analyzeData.metadata));
+      if (analyzeData.task_id) {
+        dashFormData.append('task_id', analyzeData.task_id);
+      }
+
+      const dashRes = await fetch('/api/dashboard', {
+        method: 'POST',
+        body: dashFormData
+      });
+
+      if (!dashRes.ok) {
+        throw new Error('Dashboard Agent failed to generate the dashboard. Is the backend running?');
+      }
+
+      const dashData = await dashRes.json();
+      if (!dashData.success) {
+        throw new Error(dashData.detail || 'Dashboard generation failed.');
+      }
+
+      const generatedDashboard = dashData.dashboard;
+
+      // 4. Report Agent (Simulated)
       setCurrentAgentIndex(3);
       await new Promise(r => setTimeout(r, 1200));
 
-      // 5. Final Result
+      // 5. Email Agent (Simulated)
+      setCurrentAgentIndex(4);
+      await new Promise(r => setTimeout(r, 1200));
+
+      // 6. Final Result — hand the persisted dashboard to the app
       setExecutionState('completed');
+      onDashboardGenerated(generatedDashboard);
 
     } catch (error) {
       setErrorMsg(error.message);
@@ -288,6 +316,10 @@ export default function NewTask({ onDashboardGenerated }) {
                   agentColor = isWaiting ? 'text-cyan-500/50' : 'text-cyan-400';
                   agentBg = isRunning ? 'bg-cyan-500/20 border-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.2)]' : isCompleted ? 'bg-surface border-cyan-500/30' : 'bg-surface border-border';
                   Icon = Database;
+                } else if (agent === 'Dashboard Agent') {
+                  agentColor = isWaiting ? 'text-blue-500/50' : 'text-blue-400';
+                  agentBg = isRunning ? 'bg-blue-500/20 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.2)]' : isCompleted ? 'bg-surface border-blue-500/30' : 'bg-surface border-border';
+                  Icon = LayoutDashboard;
                 } else if (agent === 'Report Agent') {
                   agentColor = isWaiting ? 'text-green-500/50' : 'text-green-400';
                   agentBg = isRunning ? 'bg-green-500/20 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : isCompleted ? 'bg-surface border-green-500/30' : 'bg-surface border-border';
@@ -320,6 +352,13 @@ export default function NewTask({ onDashboardGenerated }) {
                       <div className="mt-1">
                         <span className="text-[9px] font-bold text-cyan-400 bg-cyan-400/10 px-1.5 py-0.5 rounded uppercase tracking-wider">
                           REAL • Pandas Analysis
+                        </span>
+                      </div>
+                    )}
+                    {agent === 'Dashboard Agent' && (
+                      <div className="mt-1">
+                        <span className="text-[9px] font-bold text-blue-400 bg-blue-400/10 px-1.5 py-0.5 rounded uppercase tracking-wider">
+                          REAL • Persisted to SQLite
                         </span>
                       </div>
                     )}

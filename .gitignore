@@ -14,6 +14,10 @@ build/
 *.env
 backend/.env
 
+# SQLite database (runtime artifact)
+*.db
+backend/data/
+
 # Python cache & virtual environments
 __pycache__/
 *.py[cod]

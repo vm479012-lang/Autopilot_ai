@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, RefreshCw, Download, Database, CheckCircle2, AlertTriangle, Sparkles } from 'lucide-react';
 import KPIGrid from '../components/dashboard/KPIGrid';
 import LineChartComponent from '../components/dashboard/LineChart';
@@ -12,9 +12,60 @@ import { dashboards as mockDashboardsMap } from '../data/mockDashboards';
 export default function DashboardDetail({ id, onBack, generatedDashboards = [] }) {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState('Today');
+  const [storedDashboard, setStoredDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch the persisted dashboard from the backend so View Analytics shows
+  // the actual stored analysis results. Falls back to local state / demo data.
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    fetch(`/api/dashboards/${id}`)
+      .then(res => {
+        if (!res.ok) throw new Error('not found');
+        return res.json();
+      })
+      .then(data => {
+        if (!active || !data.success) return;
+        const d = data.dashboard;
+        setStoredDashboard({
+          id: d.dashboard_id,
+          title: d.title,
+          description: d.description,
+          dataset: d.dataset_filename,
+          records: String(d.records),
+          cols: String(d.columns),
+          kpis: d.payload.kpis,
+          quality: d.payload.quality,
+          charts: d.payload.charts,
+          schema: d.payload.schema,
+          insights: d.payload.insights,
+          previewColumns: d.payload.previewColumns,
+          previewData: d.payload.previewData,
+          is_stored: true,
+        });
+      })
+      .catch(() => {
+        // Not a persisted dashboard — fall back to local state or demo data.
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [id]);
 
   const generatedMatch = generatedDashboards.find(d => d.id === id);
-  const dashboard = generatedMatch || mockDashboardsMap[id];
+  const dashboard = storedDashboard || generatedMatch || mockDashboardsMap[id];
+  const isDemo = !storedDashboard && !generatedMatch;
+
+  if (loading && !dashboard) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
+        <div className="w-10 h-10 rounded-full border-2 border-border border-t-primary animate-spin"></div>
+        <p className="text-sm text-muted-foreground">Loading dashboard from storage...</p>
+      </div>
+    );
+  }
 
   if (!dashboard) {
     return (
@@ -78,7 +129,11 @@ export default function DashboardDetail({ id, onBack, generatedDashboards = [] }
         <div>
           <div className="flex items-center gap-2 mb-2">
             <h1 className="text-xl font-bold text-foreground">{dashboard.title}</h1>
-            <span className="px-2 py-0.5 bg-primary-light text-primary text-[10px] font-bold uppercase rounded-md border border-primary/20">Dashboard Ready</span>
+            {isDemo ? (
+              <span className="px-2 py-0.5 bg-muted/20 text-muted-foreground text-[10px] font-bold uppercase rounded-md border border-border">Demo Dashboard</span>
+            ) : (
+              <span className="px-2 py-0.5 bg-success/10 text-success text-[10px] font-bold uppercase rounded-md border border-success/20">Stored Dashboard</span>
+            )}
           </div>
           <div className="flex items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5 text-foreground font-mono bg-surface px-2 py-1 rounded border">
