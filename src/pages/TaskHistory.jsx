@@ -87,12 +87,22 @@ export default function TaskHistory({ onViewDashboard, onViewReport }) {
                       <span className="px-1.5 py-0.5 bg-cyan-400/10 border border-cyan-400/20 rounded text-[9px] font-semibold text-cyan-300">Data</span>
                     </div>
                     {task.dashboard_id ? (
-                      <button
-                        onClick={() => onViewDashboard(task.dashboard_id)}
-                        className="px-3 py-1.5 bg-primary-light text-primary text-xs font-semibold rounded hover:bg-primary hover:text-white transition-colors"
-                      >
-                        View Output
-                      </button>
+                      <>
+                        {onViewReport && (
+                          <button
+                            onClick={() => onViewReport(task.dashboard_id)}
+                            className="px-3 py-1.5 bg-surface border border-primary/30 text-primary text-xs font-semibold rounded hover:bg-primary-light transition-colors"
+                          >
+                            View Report
+                          </button>
+                        )}
+                        <button
+                          onClick={() => onViewDashboard(task.dashboard_id)}
+                          className="px-3 py-1.5 bg-primary-light text-primary text-xs font-semibold rounded hover:bg-primary hover:text-white transition-colors"
+                        >
+                          View Output
+                        </button>
+                      </>
                     ) : (
                       <span className="px-3 py-1.5 bg-surface text-foreground-secondary text-xs font-semibold rounded border">No Dashboard</span>
                     )}

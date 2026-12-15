@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, LayoutDashboard, Database, ArrowRight, Search, UploadCloud, Trash2, AlertCircle } from 'lucide-react';
+import { Plus, LayoutDashboard, Database, ArrowRight, Search, UploadCloud, Trash2, AlertCircle, FileText } from 'lucide-react';
 import { dashboardsList } from '../data/mockDashboards';
 
-export default function Dashboards({ onSelect, onDelete, generatedDashboards = [], loading = false, error = '' }) {
+export default function Dashboards({ onSelect, onViewReport, onDelete, generatedDashboards = [], loading = false, error = '' }) {
   const [searchQuery, setSearchQuery] = useState('');
 
   // Real dashboards from the backend (newest first).
@@ -126,9 +126,16 @@ export default function Dashboards({ onSelect, onDelete, generatedDashboards = [
 
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-medium text-muted-foreground">Created {dash.date}</span>
-                      <button onClick={() => onSelect(dash.id)} className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-hover">
-                        View Analytics <ArrowRight size={14} />
-                      </button>
+                      <div className="flex items-center gap-2">
+                        {onViewReport && (
+                          <button onClick={() => onViewReport(dash.id)} className="flex items-center gap-1 text-xs font-semibold text-accent-blue hover:text-primary transition-colors">
+                            <FileText size={13} /> Report
+                          </button>
+                        )}
+                        <button onClick={() => onSelect(dash.id)} className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-hover">
+                          View Analytics <ArrowRight size={14} />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
