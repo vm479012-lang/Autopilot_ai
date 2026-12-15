@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, RefreshCw, Download, Database, CheckCircle2, AlertTriangle, Sparkles } from 'lucide-react';
+import { ArrowLeft, RefreshCw, Download, Database, CheckCircle2, AlertTriangle, Sparkles, FileText } from 'lucide-react';
 import KPIGrid from '../components/dashboard/KPIGrid';
 import LineChartComponent from '../components/dashboard/LineChart';
 import BarChartComponent from '../components/dashboard/BarChart';
@@ -9,7 +9,7 @@ import DataQualityCard from '../components/dashboard/DataQualityCard';
 import DatasetPreview from '../components/dashboard/DatasetPreview';
 import { dashboards as mockDashboardsMap } from '../data/mockDashboards';
 
-export default function DashboardDetail({ id, onBack, generatedDashboards = [] }) {
+export default function DashboardDetail({ id, onBack, onViewReport, generatedDashboards = [] }) {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState('Today');
   const [storedDashboard, setStoredDashboard] = useState(null);
@@ -143,14 +143,22 @@ export default function DashboardDetail({ id, onBack, generatedDashboards = [] }
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <button 
+          <button
             onClick={handleRefresh}
             disabled={isRefreshing}
             className="flex items-center gap-2 px-3 py-1.5 bg-surface border rounded-md text-xs font-semibold hover:bg-border transition-colors disabled:opacity-50"
           >
             <RefreshCw size={14} className={isRefreshing ? "animate-spin" : ""} /> {isRefreshing ? 'Refreshing...' : 'Refresh'}
           </button>
-          <button 
+          {onViewReport && (
+            <button
+              onClick={() => onViewReport(dashboard.id)}
+              className="flex items-center gap-2 px-3 py-1.5 bg-surface border border-primary/30 rounded-md text-xs font-semibold text-primary hover:bg-primary-light transition-colors"
+            >
+              <FileText size={14} /> View Report
+            </button>
+          )}
+          <button
             onClick={handleExport}
             className="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-md text-xs font-semibold hover:bg-primary-hover shadow-sm transition-colors"
           >

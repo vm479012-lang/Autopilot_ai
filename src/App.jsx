@@ -41,6 +41,11 @@ export default function App() {
   const [dashboardsLoading, setDashboardsLoading] = useState(true);
   const [dashboardsError, setDashboardsError] = useState('');
 
+  // Reports — generated from real dashboards via the backend.
+  const [reports, setReports] = useState([]);
+  const [reportsLoading, setReportsLoading] = useState(true);
+  const [reportsError, setReportsError] = useState('');
+
   // UI States
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null); // 'search', 'notif', 'profile'
@@ -125,6 +130,38 @@ export default function App() {
     fetchDashboards();
   }, []);
 
+  // Fetch persisted reports from the backend (one per generated dashboard).
+  const fetchReports = async () => {
+    setReportsLoading(true);
+    setReportsError('');
+    try {
+      const res = await fetch('/api/reports');
+      if (!res.ok) throw new Error(`Failed to load reports (HTTP ${res.status})`);
+      const data = await res.json();
+      const mapped = (data.reports || []).map(r => ({
+        id: r.report_id,
+        dashboard_id: r.dashboard_id,
+        title: r.title,
+        dataset_filename: r.dataset_filename,
+        task_description: r.task_description,
+        summary: r.summary,
+        records: String(r.records),
+        columns: String(r.columns),
+        created_at: r.created_at,
+        is_demo: false,
+      }));
+      setReports(mapped);
+    } catch (err) {
+      setReportsError(err.message);
+    } finally {
+      setReportsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchReports();
+  }, []);
+
   const handleDeleteDashboard = async (dashboardId) => {
     try {
       const res = await fetch(`/api/dashboards/${dashboardId}`, { method: 'DELETE' });
@@ -144,6 +181,8 @@ export default function App() {
       created_at: new Date().toISOString(),
       is_demo: false,
     }, ...prev]);
+    // A report is auto-generated server-side with the dashboard — refresh it.
+    fetchReports();
     setSelectedDashboard(dashboardData.id);
     setCurrentView('dashboard_detail');
   };
@@ -350,10 +389,10 @@ export default function App() {
         <div className="flex-1 overflow-y-auto p-4 md:p-8">
           {currentView === 'home' && <MainDashboard onNavigate={handleNavigate} />}
           {currentView === 'new_task' && <NewTask onDashboardGenerated={handleDashboardGenerated} />}
-          {currentView === 'dashboards' && <Dashboards onSelect={handleViewDashboard} onDelete={handleDeleteDashboard} generatedDashboards={generatedDashboards} loading={dashboardsLoading} error={dashboardsError} />}
-          {currentView === 'dashboard_detail' && <DashboardDetail id={selectedDashboard} onBack={() => setCurrentView('dashboards')} generatedDashboards={generatedDashboards} />}
+          {currentView === 'dashboards' && <Dashboards onSelect={handleViewDashboard} onViewReport={handleViewReport} onDelete={handleDeleteDashboard} generatedDashboards={generatedDashboards} loading={dashboardsLoading} error={dashboardsError} />}
+          {currentView === 'dashboard_detail' && <DashboardDetail id={selectedDashboard} onBack={() => setCurrentView('dashboards')} onViewReport={handleViewReport} generatedDashboards={generatedDashboards} />}
           {currentView === 'task_history' && <TaskHistory onViewDashboard={handleViewDashboard} onViewReport={handleViewReport} />}
-          {currentView === 'reports' && <Reports initialReportId={selectedReport} />}
+          {currentView === 'reports' && <Reports initialReportId={selectedReport} reports={reports} loading={reportsLoading} error={reportsError} />}
           {currentView === 'settings' && <Settings theme={theme} setTheme={setTheme} />}
         </div>
       </main>

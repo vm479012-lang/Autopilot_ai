@@ -64,3 +64,36 @@ class DashboardCreateResponse(BaseModel):
 class DashboardDeleteResponse(BaseModel):
     success: bool
     deleted_id: str
+
+
+class ReportSummary(BaseModel):
+    """Lightweight report representation used in the list view."""
+
+    id: int
+    report_id: str
+    dashboard_id: str
+    title: str
+    dataset_filename: str
+    task_description: str
+    summary: str
+    records: int
+    columns: int
+    created_at: str
+
+
+class ReportOut(ReportSummary):
+    """Full report representation, including the stored report content."""
+
+    task_id: Optional[int] = None
+    content: Dict
+
+
+class ReportListResponse(BaseModel):
+    count: int
+    reports: List[ReportSummary]
+
+
+class ReportGenerateResponse(BaseModel):
+    success: bool
+    report: ReportOut
+    regenerated: bool
