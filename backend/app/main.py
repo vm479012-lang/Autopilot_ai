@@ -140,12 +140,16 @@ def _persist_report(db: Session, dash: Dashboard, metadata: dict) -> Report:
     this again regenerates (updates) the existing report in place.
     """
     payload = dash.payload or {}
-    # Prefer the linked task's full analysis metadata (includes statistics).
+    # Prefer the linked task's full analysis metadata (includes statistics),
+    # falling back to the metadata persisted on the dashboard itself (Phase 1.6)
+    # so regeneration works even when a dashboard has no linked task.
     task_meta = metadata or {}
     if dash.task_id:
         task_record = db.query(Task).filter(Task.id == dash.task_id).first()
         if task_record is not None and task_record.analysis_metadata:
             task_meta = task_record.analysis_metadata
+    if not task_meta and dash.analysis_metadata:
+        task_meta = dash.analysis_metadata
 
     content = generate_report_config(payload, task_meta)
 
@@ -258,6 +262,7 @@ def api_generate_dashboard(
             numeric_columns=meta_dict.get("numeric_columns", []),
             categorical_columns=meta_dict.get("categorical_columns", []),
             payload=dashboard_config,
+            analysis_metadata=meta_dict,
         )
         if task_id:
             task_record = db.query(Task).filter(Task.task_id == task_id).first()

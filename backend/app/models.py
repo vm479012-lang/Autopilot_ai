@@ -66,6 +66,7 @@ class Dashboard(Base):
     numeric_columns = Column(JSON, nullable=False, default=list)
     categorical_columns = Column(JSON, nullable=False, default=list)
     payload = Column(JSON, nullable=False, default=dict)
+    analysis_metadata = Column(JSON, nullable=False, default=dict)
     created_at = Column(DateTime, nullable=False, default=utcnow)
 
     task = relationship("Task", back_populates="dashboard")

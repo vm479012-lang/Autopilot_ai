@@ -17,10 +17,27 @@ import pandas as pd
 
 
 def detect_date_column(df: pd.DataFrame):
-    """Return the name of a likely date/time column, or None."""
+    """Return the name of a likely date/time column, or None.
+
+    Refined to avoid false positives: a column is only treated as a date if
+    its name contains ``date`` (any column), or it is a string/object column
+    named with ``time``/``timestamp`` that actually parses as datetime.
+    Numeric fields such as age, marks or studytime are never interpreted as
+    dates.
+    """
     for col in df.columns:
-        if "date" in col.lower() or "time" in col.lower():
+        if "date" in str(col).lower():
             return col
+    for col in df.columns:
+        if df[col].dtype == object:
+            name = str(col).lower()
+            if "time" in name or "timestamp" in name:
+                try:
+                    parsed = pd.to_datetime(df[col].head(5), errors="coerce")
+                    if parsed.notna().sum() >= 3:
+                        return col
+                except Exception:
+                    continue
     for col in df.columns:
         if df[col].dtype == object:
             try:
