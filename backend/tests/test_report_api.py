@@ -29,28 +29,20 @@ def _csv_file(name="sales.csv", content=CSV_CONTENT):
 
 
 def _metadata(content=CSV_CONTENT):
-    import pandas as pd
+    """Real analyzer output for the given CSV content (Phase 1.6 rich metadata)."""
+    from backend.app.services.csv_analyzer import analyze_csv
 
-    df = pd.read_csv(io.StringIO(content))
-    return {
-        "filename": "sales.csv",
-        "rows": len(df),
-        "columns": len(df.columns),
-        "numeric_columns": df.select_dtypes(include="number").columns.tolist(),
-        "categorical_columns": df.select_dtypes(include=["object", "str"]).columns.tolist(),
-        "missing_values": int(df.isnull().sum().sum()),
-        "missing_values_by_column": df.isnull().sum().to_dict(),
-        "duplicates": int(df.duplicated().sum()),
-        "statistics": df.select_dtypes(include="number").describe().to_dict(),
-    }
+    return analyze_csv(io.BytesIO(content.encode("utf-8")), "sales.csv")
 
 
 def _create_dashboard(client, task="Create dashboard", content=CSV_CONTENT):
+    import json
+
     meta = _metadata(content)
     resp = client.post(
         "/api/dashboard",
         files=_csv_file(content=content),
-        data={"task": task, "metadata": str(meta).replace("'", '"')},
+        data={"task": task, "metadata": json.dumps(meta)},
     )
     assert resp.status_code == 200, resp.text
     return resp.json()["dashboard"]
@@ -96,9 +88,10 @@ def test_report_detail_contains_real_findings():
         # Findings come from the deterministic dashboard insights (real).
         assert len(content["findings"]) >= 1
         # Key statistics computed from the real numeric column.
-        assert any(s["column"] == "revenue" for s in content["key_statistics"])
-        revenue_stat = next(s for s in content["key_statistics"] if s["column"] == "revenue")
-        assert revenue_stat["count"] == "3"
+        numeric_stats = content["key_statistics"]["numeric"]
+        assert any(s["column"] == "revenue" for s in numeric_stats)
+        revenue_stat = next(s for s in numeric_stats if s["column"] == "revenue")
+        assert revenue_stat["count"] == 3
         # Recommendations are actionable and based on results.
         assert len(content["recommendations"]) >= 1
         # Column observations derived from the real schema.
@@ -146,6 +139,8 @@ def test_report_regenerate_updates():
 
 def test_report_linked_to_task():
     """A report is linked to the originating task via its dashboard."""
+    import json
+
     with TestClient(app) as client:
         analyze = client.post("/api/analyze-csv", files=_csv_file(), data={"task": "Linked task"})
         task_id = analyze.json()["task_id"]
@@ -154,7 +149,7 @@ def test_report_linked_to_task():
         dash = client.post(
             "/api/dashboard",
             files=_csv_file(),
-            data={"task": "Linked dashboard", "metadata": str(meta).replace("'", '"'), "task_id": task_id},
+            data={"task": "Linked dashboard", "metadata": json.dumps(meta), "task_id": task_id},
         ).json()["dashboard"]
 
         listing = client.get("/api/reports").json()
@@ -227,3 +222,145 @@ def test_report_not_found():
 
         resp2 = client.post("/api/reports", json={"dashboard_id": "dash-not-real"})
         assert resp2.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# Phase 1.6: professional report structure (A–K)
+# ---------------------------------------------------------------------------
+
+PHASE16_CSV = (
+    "student_id,gender,math_score,reading_score,study_hours,date\n"
+    "1,female,72,70,6,2026-01-01\n"
+    "2,male,85,82,8,2026-01-02\n"
+    "3,female,60,55,4,2026-01-03\n"
+    "4,male,78,75,7,2026-01-04\n"
+    "5,female,90,88,9,2026-01-05\n"
+)
+
+
+def test_report_contains_full_ak_structure():
+    """The report includes all required professional sections (A–K)."""
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=PHASE16_CSV)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+
+        # A. Title page
+        assert content["title_page"]["brand"] == "AutoPilot AI"
+        assert content["title_page"]["report_type"]
+        assert content["title_page"]["dataset"]
+        assert content["title_page"]["generated_at"]
+        # B. Executive summary
+        assert content["executive_summary"]["purpose"]
+        assert content["executive_summary"]["conclusion"]
+        # C. Introduction
+        assert content["introduction"]["background"]
+        assert content["introduction"]["problem_statement"]
+        assert content["introduction"]["objectives"]
+        assert content["introduction"]["scope"]
+        assert content["introduction"]["questions"]
+        # D. Dataset overview
+        assert content["dataset_overview"]["records"] == 5
+        assert content["dataset_overview"]["columns"] == 6
+        assert content["dataset_overview"]["numeric_count"] == 4
+        assert content["dataset_overview"]["categorical_count"] == 2  # gender + date
+        # E. Methodology — only methods actually performed
+        steps = [s["step"] for s in content["methodology"]["steps"]]
+        assert "Data loading" in steps
+        assert "Missing-value analysis" in steps
+        # F. EDA
+        assert content["eda"]["descriptive_statistics"]
+        # G. Key statistics
+        assert content["key_statistics"]["numeric"]
+        # H. Findings
+        assert content["findings"]
+        # I. Trends
+        assert content["trends"]
+        # J. Data quality
+        assert content["data_quality"]["completeness"] == 100
+        # K. Recommendations
+        assert content["recommendations"]
+
+
+def test_report_grouped_comparisons_use_mean_not_sum():
+    """Grouped comparisons clearly label the grouping column and use mean/median/count."""
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=PHASE16_CSV)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+
+        grouped = content["key_statistics"]["grouped"]
+        assert grouped, "grouped comparisons must be present"
+        for g in grouped:
+            assert g["group_column"] == "gender"
+            assert g["metric_column"] in ("math_score", "reading_score", "study_hours")
+            # Aggregations must be mean/median/count — never sum.
+            assert "mean" in g["aggregations"]
+            assert "median" in g["aggregations"]
+            assert "count" in g["aggregations"]
+            assert "sum" not in g["aggregations"]
+
+
+def test_report_excludes_identifier_columns_from_analytics():
+    """student_id (an identifier) must be excluded from statistics and comparisons."""
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=PHASE16_CSV)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+
+        numeric_cols = [s["column"] for s in content["key_statistics"]["numeric"]]
+        assert "student_id" not in numeric_cols
+        assert all(c in ("math_score", "reading_score", "study_hours") for c in numeric_cols)
+
+
+def test_report_trends_only_with_valid_date_column():
+    """A valid date column enables time-based trends; missing dates are stated honestly."""
+    # With a date column present.
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=PHASE16_CSV)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+        assert content["dataset_overview"]["date_column"] == "date"
+
+    # Without a date column, no time-based trends are fabricated.
+    no_date_csv = "a,b,c\n1,2,3\n4,5,6\n7,8,9\n"
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=no_date_csv)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+        assert content["dataset_overview"]["date_column"] is None
+        assert any("date" in t.lower() for t in content["trends"])
+
+
+def test_report_correlation_and_insights_structured():
+    """Correlations are included; insights carry title/explanation/evidence."""
+    with TestClient(app) as client:
+        dash = _create_dashboard(client, content=PHASE16_CSV)
+        listing = client.get("/api/reports").json()
+        report_id = next(
+            r["report_id"] for r in listing["reports"] if r["dashboard_id"] == dash["id"]
+        )
+        content = client.get(f"/api/reports/{report_id}").json()["report"]["content"]
+
+        assert content["eda"]["correlation"]
+        # Findings are structured with title, explanation and evidence.
+        for f in content["findings"]:
+            assert "title" in f
+            assert "explanation" in f
+            assert "evidence" in f
+
